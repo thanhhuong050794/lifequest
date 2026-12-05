@@ -126,7 +126,7 @@ export function mountScreen(container, context) {
             ]),
           ]),
           CharacterTitleFrame({ title: getCharacterTitle(character.classId, appearance.preset) }),
-          el('div', { className: 'attribute-value' }, [
+          el('div', { className: 'character-identity__level' }, [
             AppText({ text: t('character.levelShort'), variant: 'label' }),
             AppText({ text: n(character.level), variant: 'stat' }),
           ]),
