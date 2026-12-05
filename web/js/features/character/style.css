@@ -1,3 +1,5 @@
+.character-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+.character-page__profile { min-width: 0; }
 .character-section { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .character-section .panel .row { align-items: flex-start; }
 .character-identity-panel { container: character-identity / inline-size; }
@@ -43,12 +45,30 @@
     grid-row: 2;
   }
 }
+@container character-identity (max-width: 280px) {
+  .character-identity__profile { flex-wrap: wrap; }
+  .character-identity__profile .grow { flex-basis: 100%; }
+}
 .profile-appearance-categories { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .profile-appearance-choice { width: 100%; min-width: 0; min-height: 82px; padding: 8px 4px; text-align: center; }
 .profile-appearance-choice .text { line-height: 1.25; overflow-wrap: anywhere; }
 .profile-appearance-choice:focus-visible { outline: 2px solid var(--color-gold-bright); outline-offset: 2px; }
-@media (min-width: 768px) {
-  .responsive-columns__aside > .character-profile { position: sticky; top: 16px; z-index: 2; }
+@media (min-width: 1024px), (min-height: 501px) {
+  @container screen-host (min-width: 700px) {
+    .character-page {
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      grid-template-areas: 'wardrobe profile' 'equipment profile';
+      column-gap: var(--space-xl);
+    }
+    .character-page__wardrobe { grid-area: wardrobe; }
+    .character-page__profile { grid-area: profile; }
+    .character-page__equipment { grid-area: equipment; }
+  }
+}
+@media (min-height: 700px) {
+  @container screen-host (min-width: 700px) {
+    .character-profile { position: sticky; top: max(16px, env(safe-area-inset-top)); }
+  }
 }
 .equipment-select { padding: 0; border: 0; width: 100%; background: transparent; color: inherit; text-align: left; }
 .equipment-select[aria-pressed=true] .panel { border-color: var(--color-gold); }

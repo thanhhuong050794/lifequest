@@ -3,7 +3,7 @@ import { getCharacterTitle } from '../../../character/characterTitles.js';
 import { findPet } from '../../../character/petCatalog.js';
 import { findTeam } from '../../../character/teamCatalog.js';
 import { createWardrobe } from './wardrobe.js';
-import { el, AppText, Screen, Panel, ProgressBar, ProfileAvatar, ResponsiveColumns, SectionHeader, Button, TextField, Badge, EmptyState, InlineFeedback, Rule, formatNumber as n } from '../../ui/index.js';
+import { el, AppText, Screen, Panel, ProgressBar, ProfileAvatar, SectionHeader, Button, TextField, Badge, EmptyState, InlineFeedback, Rule, formatNumber as n } from '../../ui/index.js';
 import { mountFeature, createView, featureHeader, loadStyle, commandError, rarityColor, statBonuses } from '../shared/view.js';
 
 function CharacterTitleFrame({ title = '' } = {}) {
@@ -94,8 +94,15 @@ export function mountScreen(container, context) {
       } });
       name.input.disabled = local.busy;
       const customizeLabel = context.i18n.getLanguage() === 'en' ? 'Customize character' : 'Tùy chỉnh nhân vật';
+      const showOptions = () => {
+        const layout = container.querySelector('.character-page');
+        if (!layout || getComputedStyle(layout).gridTemplateAreas !== 'none') return;
+        const options = layout.querySelector('#wardrobe-appearance');
+        options?.focus({ preventScroll: true });
+        options?.scrollIntoView({ block: 'start' });
+      };
       const card = section(t('character.profileTitle'), Panel({ children: [name, saveName,
-        AppText({ text: customizeLabel, variant: 'label' }), wardrobe.renderCategories(local.busy)] }));
+        AppText({ text: customizeLabel, variant: 'label' }), wardrobe.renderCategories(local.busy, showOptions)] }));
       card.classList.add('character-profile');
       return card;
     }
@@ -126,7 +133,12 @@ export function mountScreen(container, context) {
         ]),
         ProgressBar({ value: character.experience, max: required, label: t('common.exp') }), AppText({ text: t('character.expProgress', { current: n(character.experience), required: n(required) }), variant: 'caption' }),
         AppText({ text: `${t('character.skillPoints', { count: n(character.unspentSkillPoints) })} · ${t('character.unspent', { count: n(character.unspentStatPoints) })}`, variant: 'caption' })] });
-      return Screen({ children: [featureHeader(context, 'character'), InlineFeedback({ message: local.message }), InlineFeedback({ message: local.error, tone: 'danger' }), ResponsiveColumns({ main: [identity, wardrobe.render(game), equipment(game), loadout(game), attributes(game)], aside: profile(game) })] });
+      const layout = el('div', { className: 'character-page' }, [
+        el('div', { className: 'stack character-page__wardrobe' }, [identity, wardrobe.render(game)]),
+        el('aside', { className: 'character-page__profile' }, profile(game)),
+        el('div', { className: 'stack character-page__equipment' }, [equipment(game), loadout(game), attributes(game)]),
+      ]);
+      return Screen({ children: [featureHeader(context, 'character'), InlineFeedback({ message: local.message }), InlineFeedback({ message: local.error, tone: 'danger' }), layout] });
     });
     return view.dispose;
   });

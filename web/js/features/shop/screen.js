@@ -483,7 +483,7 @@ export function mountScreen(container, context) {
     });
     const items = outfitCatalog.filter(item => item.preset === preset);
     return [
-      actions(...Object.entries(tabs).map(([key, label]) => button(label, () => {
+      el('div', { className: 'shop-filters shop-catalog-tabs' }, Object.entries(tabs).map(([key, label]) => button(label, () => {
         category = key; preview = null; view.render();
       }, busy, category === key ? 'primary' : 'secondary'))),
       category === 'outfits' ? [
@@ -516,10 +516,9 @@ export function mountScreen(container, context) {
     if (!game?.player) return Screen({ children: header });
     const shop = getShopSave(game.settings);
     return Screen({ children: el('div', { className: 'wardrobe-shop stack' }, [
-      el('a', { className: 'shop-santa', href: context.router.href('/shop/christmas') }, [
+      el('div', { className: 'shop-header' }, [header, el('a', { className: 'shop-santa', href: context.router.href('/shop/christmas') }, [
         image('santa-claus.png', 84), l('Mùa Giáng sinh', 'Christmas Season'),
-      ]),
-      header,
+      ])]),
       Panel({ children: el('div', { className: 'shop-wallet' }, [
         CoinMark(), `${n(game.player.gold)} Gold`, ruby(shop.ruby),
         button(l('Nạp Ruby', 'Top up Ruby'), () => show('ruby'), busy || uncertain),

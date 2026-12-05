@@ -311,7 +311,7 @@ export function createWardrobe(context, rerender) {
       } else if (account === uid()) error = context.i18n.getLanguage() === 'en' ? 'Could not save. Please retry.' : 'Chưa lưu được nhân vật. Vui lòng thử lại.';
     } finally { saving = false; if (!context.signal.aborted && account === uid()) rerender(); }
   }
-  function renderCategories(disabled = false) {
+  function renderCategories(disabled, showOptions) {
     const en = context.i18n.getLanguage() === 'en';
     const icons = { hair: 'cut-outline', skin: 'color-palette-outline', glasses: 'glasses-outline', hat: 'hat-outline', outfit: 'shirt-outline', background: 'paint-bucket-outline', effects: 'sparkles-outline', pets: 'paw-outline', teams: 'football-outline' };
     return el('div', { className: 'profile-appearance-categories' }, appearanceOptions.map(option =>
@@ -323,6 +323,7 @@ export function createWardrobe(context, rerender) {
           if (category !== 'teams') lockedTeamPreview = null;
           if (category !== 'effects') lockedEffectPreview = null;
           rerender();
+          showOptions();
         } } }, [Icon({ name: icons[option.id], size: 22 }), AppText({ text: option.labels[en ? 'en' : 'vi'], variant: 'caption' })])));
   }
   return { render, renderCategories };

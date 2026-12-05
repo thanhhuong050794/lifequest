@@ -15,8 +15,9 @@
   cursor: pointer;
 }
 .selfie-launch img { width: 100%; height: 100%; object-fit: contain; }
-@media (max-width: 767px) {
-  .selfie-launch[data-tab-bar=true] { bottom: calc(70px + env(safe-area-inset-bottom)); }
+@media (max-width: 1023px) {
+  .selfie-launch { width: 48px; height: 48px; }
+  .selfie-launch[data-tab-bar=true] { bottom: calc(var(--tab-bar-height) + 8px); }
 }
 .selfie-dialog {
   position: fixed;
@@ -33,13 +34,17 @@
 }
 .selfie-dialog::backdrop { background: #050507; }
 .selfie-camera {
+  --camera-top: calc(env(safe-area-inset-top, 0px) + 60px);
+  --camera-bottom: max(14px, env(safe-area-inset-bottom, 0px));
   position: relative;
   min-height: 100%;
   display: grid;
-  place-content: center;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
   justify-items: center;
   gap: 12px;
-  padding: max(54px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom));
+  padding: var(--camera-top) max(12px, env(safe-area-inset-right, 0px))
+    var(--camera-bottom) max(12px, env(safe-area-inset-left, 0px));
 }
 .selfie-close {
   position: absolute;
@@ -56,7 +61,7 @@
 }
 .selfie-viewfinder {
   position: relative;
-  width: min(100vw - 24px, 1050px, max(360px, (100dvh - 160px) * 16 / 9));
+  width: min(100%, 1050px, max(160px, (100dvh - var(--camera-top) - var(--camera-bottom) - 108px) * 16 / 9));
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #181821;
@@ -79,7 +84,7 @@
 .selfie-controls { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; }
 .selfie-zoom { display: flex; gap: 4px; background: #24242b; padding: 4px; border-radius: 32px; }
 .selfie-zoom button, .selfie-action {
-  min-height: 40px;
+  min-height: var(--touch-target);
   padding: 6px 12px;
   border: 0;
   border-radius: 32px;
@@ -104,8 +109,8 @@
   margin: 4px 8px;
 }
 .selfie-shutter:disabled { opacity: .5; cursor: wait; }
-.selfie-name { font-size: .8rem; display: inline-flex; gap: 6px; align-items: center; }
-.selfie-status { width: min(90vw, 580px); text-align: center; font-size: .85rem; }
+.selfie-name { font-size: .8rem; display: inline-flex; gap: 6px; min-height: var(--touch-target); align-items: center; }
+.selfie-status { width: min(100%, 580px); text-align: center; font-size: .85rem; }
 .selfie-status:empty { display: none; }
 .selfie-status input { display: block; width: 100%; margin-top: 8px; }
 .selfie-shared { min-height: 100dvh; display: grid; justify-items: center; align-content: center; padding: 18px; gap: 16px; }

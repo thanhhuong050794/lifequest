@@ -69,7 +69,7 @@ export function renderWardrobePanel({ presets, selected, saving, data, session, 
   return panel(en ? 'Character wardrobe' : 'Tủ đồ nhân vật', `<div class="stage" id="preview" style="background-color:${backgroundColor}">${previewPortrait(preset.id, 270)}${renderElementBadge(preset.id, language)}</div>
     <h3 id="preview-name">${preset.name}</h3><p class="muted">${en ? 'Choose a complete character to preview.' : 'Chọn một bộ nhân vật hoàn chỉnh để xem thử.'}</p>
     ${renderCharacterPresetChoices({ presets, selected, saving, portrait: previewPortrait, language })}
-    <div id="wardrobe-appearance" ${hasSidePreview ? 'class="wardrobe-appearance-layout"' : ''}>
+    <div id="wardrobe-appearance" tabindex="-1" ${hasSidePreview ? 'class="wardrobe-appearance-layout"' : ''}>
     ${hasSidePreview ? `<div class="wardrobe-preview-column"><div class="wardrobe-appearance-preview stage" id="wardrobe-appearance-preview" style="background-color:${backgroundColor}">${previewPortrait(preset.id, 220)}${renderElementBadge(preset.id, language)}</div></div>` : ''}
     <div class="wardrobe-appearance-options">
     ${cinderellaPanel ? '<div data-cinderella-panel>' + cinderellaPanel + '</div>' : ''}
