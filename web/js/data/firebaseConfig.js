@@ -1,9 +1,17 @@
-// Public Firebase web app identifiers. Authorization is enforced by Firebase Auth and Firestore rules.
-export const firebaseConfig = Object.freeze({
-  apiKey: 'AIzaSyBrjTdBqRFTAooHmDtSsm_Hy25979c-yyE',
-  authDomain: 'ai-hackathon-d0268.firebaseapp.com',
-  projectId: 'ai-hackathon-d0268',
-  storageBucket: 'ai-hackathon-d0268.firebasestorage.app',
-  messagingSenderId: '368252895420',
-  appId: '1:368252895420:web:51ae2016d4cb2fbfabd0b9',
-});
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+const firebaseConfig = {
+      apiKey: "AIzaSyACbKRAAZ1BLi6tAysaCtCi3USqAdAlIz0",
+      authDomain: "hackathon2-d2186.firebaseapp.com",
+      projectId: "hackathon2-d2186",
+      storageBucket: "hackathon2-d2186.firebasestorage.app",
+      messagingSenderId: "649206254921",
+      appId: "1:649206254921:web:214b43c2e490d6e0e91e98"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
