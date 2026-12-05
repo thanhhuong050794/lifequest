@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LifeQuest notice fixture</title>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/layout.css">
+<div id="fixture-app"></div>
+<script type="module">
+  import { startApp } from './main.js';
+  import { createFixture } from './fixture.js';
+  const runtime = createFixture({ storage: null });
+  await runtime.auth.signIn({ email: 'notice@example.test', password: 'fixture-only' });
+  await runtime.commands.createCharacter({ name: 'Hà Mỹ', classId: 'ranger', avatarId: 'moon' });
+  await startApp({ root: document.getElementById('fixture-app'), runtime, stores: runtime.stores, fixture: true });
+  runtime.publishNotice({ id: 'fixture-reward', kind: 'reward', payload: { source: 'quest', quest: { title: 'Walk for twenty minutes', templateId: 'story-first-walk' }, completion: { baseExperience: 30, bonusLines: [{ skillId: 'trail', experience: 3 }], experienceAwarded: 33, goldAwarded: 12 }, level: 2, levelsGained: 1, pointsEarned: 3, milestones: [] } });
+</script>
+</html>

@@ -1,0 +1,70 @@
+.christmas-avatar-frame {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 82px;
+  aspect-ratio: 1;
+  flex: none;
+}
+.christmas-avatar-frame > .character-mark {
+  width: 69%;
+  height: 69%;
+  border: 0;
+  border-radius: 8%;
+}
+.christmas-avatar-frame__art { position: absolute; inset: 0; pointer-events: none; }
+.christmas-avatar-frame__art svg { display: block; width: 100%; height: 100%; }
+.christmas-studio { background: #181a16; }
+.christmas-studio .shop-filters { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.christmas-studio select { border: 1px solid var(--color-gold); background: #25261f; color: var(--color-parchment); padding: .5rem .75rem; }
+.christmas-preview {
+  display: grid;
+  grid-template-columns: minmax(38px, 1fr) minmax(0, 340px) minmax(38px, 1fr);
+  align-items: end;
+  gap: clamp(2px, 1.5vw, 18px);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 25%, #d9f6ff, transparent 74%),
+    linear-gradient(#8bd3f5 45%, #bae9ff 83%, #e3f6ff 100%);
+  border: 1px solid var(--color-gold-deep);
+  min-height: 264px;
+  padding: clamp(5px, 1.5vw, 16px);
+}
+.christmas-preview__character {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  gap: clamp(5px, 2vw, 30px);
+  position: relative;
+  z-index: 1;
+}
+.christmas-preview__decor {
+  display: block;
+  width: min(100%, 250px);
+  aspect-ratio: 1;
+  justify-self: center;
+  background: url('../assets/shop/christmas-preview-decor.png') left center / 200% 100% no-repeat;
+}
+.christmas-preview__decor--right { background-position: right center; }
+.christmas-preview .character-effect { --effect-color: #fff; }
+.christmas-preview .character-effect__particle { text-shadow: 0 1px 3px #367fa499; }
+.christmas-preview .character-effect__particle:nth-child(3n) { font-size: 1.1em; }
+.christmas-preview .character-effect__particle:nth-child(2n) { animation-duration: 8s; }
+.christmas-preview .christmas-avatar-frame { width: clamp(72px, 16vw, 160px); }
+@media (max-width: 550px) {
+  .christmas-preview__character > .christmas-portrait > svg {
+    height: clamp(132px, 34vw, 200px);
+    width: auto;
+    max-width: 100%;
+  }
+}
+.christmas-portrait { display: grid; place-items: center; }
+.christmas-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 118px), 1fr)); gap: 10px; }
+.christmas-option {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.christmas-studio .shop-actions { display: flex; flex-wrap: wrap; gap: 10px; }

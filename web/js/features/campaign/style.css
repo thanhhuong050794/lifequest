@@ -1,0 +1,23 @@
+.campaign-chapters { display: grid; gap: 8px; }
+.campaign-chapters .panel { gap: 4px; }
+.campaign-visa-panel {
+  position: relative;
+  padding-inline-end: max(96px, 19%);
+}
+.campaign-visa-mark {
+  position: absolute;
+  inset-inline-end: 16px;
+  top: 12px;
+  width: clamp(64px, 11vw, 88px);
+  aspect-ratio: 1;
+  object-fit: contain;
+  transform: rotate(-14deg);
+  pointer-events: none;
+}
+.campaign-chapters .campaign-visa-mark { width: 68px; inset-inline-end: 12px; }
+.campaign-fighters { display: grid; gap: 12px; }
+.campaign-log { max-height: 140px; overflow: auto; }
+.campaign-log p + p { margin-top: 4px; }
+.campaign-actions { display: flex; flex-direction: column; gap: 8px; }
+.campaign-skill-pick { display: flex; flex-direction: column; gap: 4px; }
+@media(min-width:768px) { .campaign-fighters { grid-template-columns: 1fr 1fr; } .campaign-chapters { grid-template-columns: repeat(auto-fit,minmax(min(200px,100%),1fr)); } .campaign-skill-pick { flex-direction: row; flex-wrap: wrap; } .campaign-skill-pick .button { flex: 1; } }

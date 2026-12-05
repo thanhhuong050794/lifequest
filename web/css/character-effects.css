@@ -1,0 +1,60 @@
+.character-effect-stage { position: relative; isolation: isolate; }
+.character-effect-avatar { display: inline-grid; place-items: center; flex: none; }
+.character-effect {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--effect-color, #fff);
+}
+.character-effect-stage--snowfall { --effect-color: #d9f4ff; }
+.character-effect-stage--cherry-blossom { --effect-color: #ffc0d7; }
+.character-effect-stage--fireflies { --effect-color: #ffed89; }
+.character-effect-stage--autumn-leaves { --effect-color: #ef9a54; }
+.character-effect__particle {
+  position: absolute;
+  line-height: 1;
+  text-shadow: 0 0 8px currentColor;
+  top: -12%;
+  left: var(--lane);
+  font-size: .86em;
+  animation: effect-fall 6s var(--delay) linear infinite;
+}
+.character-effect-stage--cherry-blossom .character-effect__particle { animation-duration: 7.5s; }
+.character-effect-stage--autumn-leaves .character-effect__particle { animation-duration: 8.5s; }
+.character-effect-stage--fireflies .character-effect__particle {
+  top: 70%;
+  animation: effect-firefly 5.5s var(--delay) ease-in-out infinite;
+}
+.character-effect-stage--cherry-blossom .character-effect__particle:not(:nth-child(3n + 1)) {
+  width: .65em;
+  height: .85em;
+  color: transparent;
+  background: linear-gradient(145deg, #fff1f7, #ed79a3);
+  border-radius: 70% 35% 65% 30%;
+  text-shadow: none;
+}
+.character-effect-avatar .character-effect { font-size: .55rem; }
+.wardrobe-effect-icon { display: block; font-size: 2rem; }
+.wardrobe-effect-locked { filter: grayscale(1); }
+.wardrobe-effect-status { position: relative; align-items: center; }
+.wardrobe-effect-status .wardrobe-lock-badge { position: static; }
+.shop-effect-requested { outline: 1px solid var(--color-gold-bright); }
+
+@keyframes effect-fall {
+  0% { top: -12%; opacity: 0; translate: 0; }
+  18%, 81% { opacity: .9; }
+  49% { translate: var(--drift) 0; rotate: 100deg; }
+  100% { top: 108%; opacity: 0; translate: 0; rotate: 280deg; }
+}
+@keyframes effect-firefly {
+  0%, 100% { top: 72%; opacity: 0; translate: 0; scale: .5; }
+  25% { opacity: 1; scale: 1; }
+  52% { top: 32%; opacity: .25; translate: var(--drift) 0; scale: .7; }
+  75% { top: 48%; opacity: .9; translate: 4px 0; scale: 1.2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .character-effect .character-effect__particle { animation: none; }
+  .character-effect__particle:nth-child(-n+6) { top: 20%; opacity: .75; }
+}

@@ -1,0 +1,30 @@
+:root {
+  color-scheme: dark;
+  --color-background: #0B0A08;
+  --color-background-raised: #12110E;
+  --color-surface: #191712;
+  --color-surface-muted: #14130F;
+  --color-line: #3A3328;
+  --color-line-strong: #5A4A32;
+  --color-gold: #C4A46A;
+  --color-gold-bright: #E8D5A3;
+  --color-gold-deep: #8C6E3A;
+  --color-ink: #14110C;
+  --color-ivory: #F3EBDD;
+  --color-parchment: #E6D5B8;
+  --color-parchment-dim: #B6A48A;
+  --color-muted: #8E8373;
+  --color-faint: #5E564C;
+  --color-danger: #A84B42;
+  --color-sage: #7F9A76;
+  --color-track: #2A261F;
+  --space-xs: 4px; --space-sm: 8px; --space-md: 12px;
+  --space-lg: 16px; --space-xl: 24px; --space-xxl: 32px; --space-xxxl: 48px;
+  --radius-xs: 2px; --radius-sm: 4px;
+  --content-max-width: 1120px; --tablet-max-width: 960px; --form-max-width: 680px;
+  --sidebar-width: 232px; --screen-padding: 24px; --tab-bar-min-height: 56px;
+  --touch-target: 44px;
+  --motion-instant: 120ms; --motion-fast: 180ms; --motion-progress: 420ms;
+  --press-scale: .985; --press-opacity: .72;
+  --font-body: 'Be Vietnam Pro', sans-serif;
+}

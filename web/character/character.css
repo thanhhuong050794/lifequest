@@ -1,0 +1,189 @@
+
+.character-wardrobe .stage { position: relative; display: flex; justify-content: center; align-items: center; min-height: 300px; background: #14130f; border: 1px solid #3a3328; margin-bottom: 15px; }
+.character-wardrobe .presets { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 9px; margin: 20px 0; }
+.character-wardrobe .preset { background: #14130f; color: #b6a48a; padding: 10px 5px; border: 1px solid #3a3328; display: flex; align-items: center; flex-direction: column; gap: 12px; font-size: 12px; }
+.character-wardrobe .preset-portrait-wrap { position: relative; display: inline-grid; place-items: center; }
+.character-element-badge { position: absolute; z-index: 2; top: 10px; right: 10px; display: block; width: 50px; height: 50px; pointer-events: none; }
+.character-wardrobe .stage > .character-element-badge { width: 58px; height: 58px; }
+.character-element-badge img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 1px 3px #0009); }
+.character-element-badge--compact { top: -6px; right: -8px; width: 34px; height: 34px; }
+.character-wardrobe .preset[aria-pressed=true] { border-color: #c4a46a; background: #2a261f; color: #e8d5a3; }
+.character-wardrobe .avatar-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.character-wardrobe .avatar-choice { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 72px; padding: 8px; color: #b6a48a; background: #14130f; border: 1px solid #3a3328; font-size: 14px; }
+.character-wardrobe .avatar-choice .nav-icon { font-size: 22px; color: #e8d5a3; }
+.character-wardrobe .avatar-choice.selected { background: #c4a46a; color: #14110c; border-color: #c4a46a; }
+.character-wardrobe .avatar-choice.selected .nav-icon { color: #14110c; }
+.character-wardrobe .inventory-card { display: grid; gap: 8px; width: 100%; color: #f3ebdd; text-align: left; }
+.character-wardrobe .inventory-card strong, .character-wardrobe .attribute-detail h3, .character-wardrobe .skill-row h3 { font-size: 18px; font-weight: 600; line-height: 24px; }
+.character-wardrobe .ornament-rule { display: flex; align-items: center; gap: 8px; color: #8c6e3a; margin: 12px 0; }
+.character-wardrobe .ornament-rule::before, .character-wardrobe .ornament-rule::after { content: ""; height: 1px; background: #3a3328; flex: 1; }
+.character-wardrobe .ornament-rule span { font-size: 8px; line-height: 8px; }
+.character-wardrobe .attribute-detail p { margin: 4px 0 0; font-size: 14px; line-height: 20px; }
+.character-wardrobe .attribute-detail .card-heading strong { font-weight: 700; font-size: 22px; line-height: 28px; }
+.character-wardrobe .attribute-stepper { display: flex; align-items: center; gap: 12px; margin: 8px 0; }
+.character-wardrobe .attribute-stepper button { width: 44px; padding: 4px; }
+.character-wardrobe .skill-category { margin: 16px 0 8px; }
+.character-wardrobe .skill-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px; margin-bottom: 8px; border: 1px solid #3a3328; background: #14130f; }
+.character-wardrobe .skill-row p { font-size: 14px; line-height: 20px; margin: 4px 0 0; }
+.character-wardrobe .skill-open { border-color: #c4a46a; }
+.character-wardrobe .skill-locked h3 { color: #8e8373; }
+.character-wardrobe .skill-locked p, .character-wardrobe .skill-locked > span { color: #5e564c; }
+.character-wardrobe .skill-tree-scroll { overflow: auto; margin: 16px 0; }
+.character-wardrobe .skill-tree { display: grid; grid-template-columns: repeat(9, 120px); grid-auto-rows: minmax(125px, auto); gap: 12px; padding: 16px; width: max-content; }
+.character-wardrobe .skill-tree-node { padding: 12px; border: 1px solid #3a3328; background: #14130f; }
+.character-wardrobe .skill-tree-node h3 { font-size: 14px; }
+.character-wardrobe .skill-tree-node .slot-label { font-size: 9px; }
+.character-wardrobe .wardrobe-avatar { position: relative; flex-shrink: 0; }
+.character-wardrobe .wardrobe-avatar img { position: absolute; width: 100%; height: 100%; object-fit: contain; }
+.character-wardrobe .character-notice { border-color: #c4a46a; }
+.character-wardrobe .doctor-hair-options { border-top: 1px solid #3a3328; margin: 22px 0; padding-top: 18px; }
+.character-wardrobe .doctor-hair-options > p { font-size: 14px; margin: 8px 0 14px; }
+.character-wardrobe .doctor-hair-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); gap: 8px; }
+.character-wardrobe .doctor-hair-choice { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 6px; color: #b6a48a; background: #14130f; border: 1px solid #3a3328; font-size: 12px; line-height: 1.5; }
+.character-wardrobe .doctor-hair-choice[aria-pressed=true] { background: #2a261f; color: #e8d5a3; border-color: #c4a46a; box-shadow: inset 0 0 0 1px #c4a46a; }
+.character-wardrobe .doctor-hair-choice:focus-visible { outline: 2px solid #e8d5a3; outline-offset: 3px; }
+.character-wardrobe .wardrobe-pet-catalog { margin-top: 14px; }
+.character-wardrobe .wardrobe-pet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 8px; }
+.character-wardrobe .wardrobe-pet-choice { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding: 8px; color: #e8d5a3; background: #14130f; border: 1px solid #3a3328; text-align: center; }
+.character-wardrobe .wardrobe-pet-choice[aria-pressed=true] { border-color: #c4a46a; background: #2a261f; }
+.character-wardrobe .wardrobe-pet-choice:focus-visible { outline: 2px solid #e8d5a3; outline-offset: 2px; }
+.character-wardrobe .wardrobe-pet-art { position: relative; display: grid; place-items: center; width: 100%; height: 116px; overflow: hidden; }
+.character-wardrobe .wardrobe-pet-art img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.character-wardrobe .wardrobe-pet-art--locked img { filter: grayscale(1) brightness(.68); }
+.character-wardrobe .wardrobe-pet-choice .text { line-height: 1.3; }
+.character-wardrobe .stage { overflow: hidden; }
+.character-wardrobe .wardrobe-pet-companion {
+  --pet-width: clamp(80px, 26%, 153px);
+  --pet-offset: 28px;
+  position: absolute;
+  z-index: 2;
+  left: min(calc(50% + var(--pet-offset)), calc(100% - var(--pet-width) - 4px));
+  bottom: 3%;
+  width: var(--pet-width);
+  height: 49%;
+  object-fit: contain;
+  object-position: left bottom;
+  filter: drop-shadow(0 2px 5px #0008);
+  pointer-events: none;
+}
+.character-wardrobe .wardrobe-appearance-preview .wardrobe-pet-companion {
+  --pet-width: min(45%, 153px);
+  --pet-offset: 18px;
+  height: 45%;
+}
+.character-wardrobe .wardrobe-team-catalog { margin-top: 14px; }
+.character-wardrobe .wardrobe-team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 8px; }
+.character-wardrobe .wardrobe-team-choice { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding: 8px; color: #e8d5a3; background: #14130f; border: 1px solid #3a3328; text-align: center; }
+.character-wardrobe .wardrobe-team-choice[aria-pressed=true] { border-color: #c4a46a; background: #2a261f; }
+.character-wardrobe .wardrobe-team-choice:focus-visible { outline: 2px solid #e8d5a3; outline-offset: 2px; }
+.character-wardrobe .wardrobe-team-art { position: relative; display: grid; place-items: center; width: 100%; height: 116px; overflow: hidden; }
+.character-wardrobe .wardrobe-team-art img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.character-wardrobe .wardrobe-team-art--locked img { filter: grayscale(1) brightness(.68); }
+.character-wardrobe .wardrobe-team-choice .text { line-height: 1.3; }
+.character-identity__profile .character-companion { display: block; flex: 0 0 auto; width: 56px; height: 56px; object-fit: contain; filter: drop-shadow(0 1px 3px #0008); }
+.character-identity__profile .character-team-jersey-mark { display: block; flex: 0 0 auto; width: 48px; height: 48px; object-fit: contain; filter: drop-shadow(0 1px 3px #0008); }
+.character-wardrobe .doctor-hair-thumbnail { display: flex; align-items: flex-start; justify-content: center; height: 57px; width: 66px; overflow: hidden; }
+.character-wardrobe .doctor-hair-portrait { display: block; flex-shrink: 0; }
+.character-wardrobe .doctor-hair-color-button { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; padding: 10px 16px; color: #e8d5a3; background: #2a261f; border: 1px solid #c4a46a; border-radius: 3px; cursor: pointer; }
+.character-wardrobe .doctor-hair-color-button input { width: 30px; height: 28px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.character-wardrobe .doctor-hair-color-button:focus-within { outline: 2px solid #e8d5a3; outline-offset: 3px; }
+.character-wardrobe .appearance-color-controls { display: flex; align-items: stretch; gap: 8px; margin-top: 16px; }
+.character-wardrobe .appearance-color-controls > .doctor-hair-color-button { margin: 0; }
+.character-wardrobe .appearance-color-controls > .appearance-default-color { display: inline-flex; align-items: center; justify-content: center; margin: 0; white-space: nowrap; }
+.character-wardrobe .doctor-skin-options { border-top: 1px solid #3a3328; padding-top: 18px; margin: 22px 0; }
+.character-wardrobe .doctor-skin-options > p { font-size: 14px; margin: 8px 0 16px; }
+.character-wardrobe .doctor-skin-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; max-width: 540px; }
+.character-wardrobe .doctor-skin-choice { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-width: 0; padding: 10px 4px; background: #14130f; border: 1px solid #3a3328; border-radius: 12px; color: #b6a48a; font-size: 11px; }
+.character-wardrobe .doctor-skin-swatch { width: 42px; height: 42px; max-width: 100%; display: grid; place-items: center; border-radius: 10px; box-shadow: inset 0 0 0 1px #ffffff1a; }
+.character-wardrobe .doctor-skin-swatch > span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #14130f; color: #f3ebdd; font-size: 15px; }
+.character-wardrobe .doctor-skin-choice[aria-pressed=true] { border-color: #c4a46a; background: #2a261f; box-shadow: inset 0 0 0 1px #c4a46a; color: #e8d5a3; }
+.character-wardrobe .doctor-skin-choice:focus-visible { outline: 2px solid #e8d5a3; outline-offset: 3px; }
+.character-wardrobe .doctor-glasses-options { border-top: 1px solid #3a3328; padding-top: 18px; margin: 22px 0; }
+.character-wardrobe .doctor-glasses-options > p { font-size: 14px; margin: 8px 0 14px; }
+.character-wardrobe .doctor-glasses-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); gap: 8px; margin-top: 12px; }
+.character-wardrobe .doctor-glasses-choice { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 6px; color: #b6a48a; background: #14130f; border: 1px solid #3a3328; font-size: 12px; line-height: 1.5; }
+.character-wardrobe .doctor-glasses-thumbnail { display: flex; align-items: flex-start; justify-content: center; width: 78px; height: 68px; overflow: hidden; }
+.character-wardrobe .doctor-no-glasses { font-size: 13px; padding: 8px 12px; color: #b6a48a; background: #14130f; border: 1px solid #3a3328; }
+.character-wardrobe .doctor-glasses-choice[aria-pressed=true], .character-wardrobe .doctor-no-glasses[aria-pressed=true] { background: #2a261f; color: #e8d5a3; border-color: #c4a46a; box-shadow: inset 0 0 0 1px #c4a46a; }
+.character-wardrobe .doctor-glasses-choice:focus-visible, .character-wardrobe .doctor-no-glasses:focus-visible { outline: 2px solid #e8d5a3; outline-offset: 3px; }
+.character-wardrobe .doctor-hat-options { border-top: 1px solid #3a3328; padding-top: 18px; margin: 22px 0; }
+.character-wardrobe .doctor-hat-options > p { font-size: 14px; margin: 8px 0 14px; }
+.character-wardrobe .doctor-hat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); gap: 8px; margin-top: 12px; }
+.character-wardrobe .doctor-hat-choice { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 6px; color: #b6a48a; background: #14130f; border: 1px solid #3a3328; font-size: 12px; line-height: 1.5; }
+.character-wardrobe .doctor-hat-thumbnail { display: flex; align-items: flex-start; justify-content: center; width: 78px; height: 68px; overflow: hidden; }
+.character-wardrobe .doctor-hat-choice[aria-pressed=true], .character-wardrobe [data-hat=none][aria-pressed=true] { background: #2a261f; color: #e8d5a3; border-color: #c4a46a; box-shadow: inset 0 0 0 1px #c4a46a; }
+.character-wardrobe .doctor-hat-choice:focus-visible { outline: 2px solid #e8d5a3; outline-offset: 3px; }
+.character-wardrobe .character-background-options { border-top: 1px solid #3a3328; padding-top: 18px; margin: 22px 0; }
+.character-wardrobe .character-background-options > p { font-size: 14px; margin: 8px 0 14px; }
+.character-wardrobe .character-background-grid { margin-top: 14px; }
+.character-wardrobe .character-background-choice { aspect-ratio: 1; padding: 12px 4px; }
+.character-wardrobe [data-background=original][aria-pressed=true] { background: #2a261f; color: #e8d5a3; border-color: #c4a46a; box-shadow: inset 0 0 0 1px #c4a46a; }
+.character-wardrobe .doctor-outfit-options { border-top: 1px solid #3a3328; padding-top: 18px; margin: 22px 0; }
+.character-wardrobe .doctor-outfit-options > p { font-size: 14px; margin: 8px 0 14px; }
+.character-wardrobe .wardrobe-appearance-layout { display: grid; grid-template-columns: minmax(96px, 1fr) minmax(0, 3fr); gap: 12px; align-items: start; scroll-margin-top: 12px; }
+.character-wardrobe .wardrobe-appearance-options { min-width: 0; }
+.character-wardrobe .wardrobe-future-category { margin-top: 12px; padding: 14px; border: 1px solid #3a3328; background: #14130f; }
+.character-wardrobe .wardrobe-preview-column { position: sticky; top: 12px; min-width: 0; margin-top: 22px; }
+.character-wardrobe .wardrobe-appearance-preview { min-height: 244px; border-radius: 8px; }
+.character-wardrobe .wardrobe-shop-link { display: flex; width: 100%; justify-content: center; margin-top: 8px; padding-inline: 6px; text-align: center; text-decoration: none; white-space: normal; }
+.character-wardrobe .doctor-outfit-options h4 { margin: 18px 0 9px; color: #e8d5a3; }
+.character-wardrobe .doctor-outfit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 95px), 1fr)); gap: 8px; }
+.character-wardrobe .doctor-outfit-choice { display: grid; grid-template-rows: 84px auto; justify-items: center; align-content: start; gap: 6px; min-width: 0; padding: 6px; border: 1px solid #3a3328; border-radius: 8px; color: #d0c0a6; background: #14130f; font-size: 12px; line-height: 1.35; overflow-wrap: anywhere; }
+.character-wardrobe .doctor-outfit-choice svg { width: 100%; height: 84px; }
+.character-wardrobe .cinderella-outfit-choice { grid-template-rows: 94px auto; }
+.character-wardrobe .cinderella-outfit-thumbnail { display: flex; align-items: flex-end; justify-content: center; width: 70px; max-width: 100%; height: 94px; overflow: hidden; }
+.character-wardrobe .cinderella-outfit-thumbnail svg { flex-shrink: 0; width: auto; height: 166px; }
+.character-wardrobe .cinderella-outfit-thumbnail .witch-outfit-thumbnail { width: 100%; height: 94px; }
+.character-wardrobe .witch-hair-thumbnail { width: 100%; height: 100%; }
+.character-wardrobe .cat-hair-thumbnail { width: 100%; height: 100%; }
+.character-wardrobe .cinderella-outfit-thumbnail .cat-outfit-thumbnail { width: 100%; height: 94px; }
+.character-wardrobe .doctor-outfit-choice[aria-pressed=true], .character-wardrobe [data-outfit=original][aria-pressed=true] { background: #2a261f; color: #e8d5a3; border-color: #c4a46a; box-shadow: inset 0 0 0 1px #c4a46a; }
+.character-wardrobe .doctor-outfit-choice:focus-visible, .character-wardrobe [data-outfit=original]:focus-visible { outline: 2px solid #e8d5a3; outline-offset: 2px; }
+@media (max-width: 520px)  {
+  .wardrobe-appearance-layout { grid-template-columns: 80px minmax(0, 1fr); gap: 8px; }
+.character-wardrobe .wardrobe-appearance-preview { min-height: 192px; }
+.character-wardrobe .wardrobe-appearance-preview > svg, .character-wardrobe .wardrobe-appearance-preview > .portrait { transform: scale(.78); }
+.character-wardrobe .wardrobe-appearance-layout .doctor-skin-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.character-wardrobe .doctor-outfit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px)  { .doctor-skin-grid { gap: 7px; }
+.character-wardrobe .doctor-skin-swatch { width: 33px; height: 33px; } }
+
+.character-wardrobe .portrait { position:relative; overflow:hidden; flex:none; }
+.character-wardrobe .portrait img { position:absolute; max-width:none; }
+.character-wardrobe button { cursor:pointer; font:inherit; }
+.character-wardrobe .actions {display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:20px;}
+.character-wardrobe #save-preset {padding:14px 20px;background:#c4a46a;color:#14110c;border:1px solid #c4a46a;}
+.character-wardrobe button:disabled {opacity:.5;cursor:default;}
+.character-wardrobe .muted {color:var(--color-muted);}
+.character-wardrobe .wardrobe-categories {display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+.character-wardrobe .wardrobe-categories button {padding:10px;background:#14130f;color:#e8d5a3;border:1px solid #3a3328;}
+.character-wardrobe .wardrobe-categories button[aria-pressed=true] {border-color:#c4a46a;}
+.character-wardrobe [hidden] {display:none!important;}
+
+.character-wardrobe .doctor-outfit-choice[data-locked-outfit] {
+  position: relative;
+  background: #191919;
+  border-color: #434343;
+  color: #c1c1c1;
+  cursor: pointer;
+}
+.character-wardrobe [data-locked-outfit] > :is(svg, .cinderella-outfit-thumbnail) {
+  filter: grayscale(1) brightness(.78);
+}
+.wardrobe-lock { display: block; color: #aaa; font-size: .75rem; }
+.wardrobe-lock-badge {
+  position: absolute;
+  inset: 6px 6px auto auto;
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border: 1px solid #747474;
+  border-radius: 6px;
+  background: #252525;
+  color: #eee;
+}
+.wardrobe-lock-badge img { display: block; filter: brightness(0) invert(1); }
+.wardrobe-lock-fallback { font-size: 14px; line-height: 1; }
+.wardrobe-lock-credit { display: inline-block; margin-top: 8px; color: #aaa; font-size: .7rem; }

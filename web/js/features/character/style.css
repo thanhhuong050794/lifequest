@@ -1,0 +1,75 @@
+.character-section { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.character-section .panel .row { align-items: flex-start; }
+.character-identity-panel { container: character-identity / inline-size; }
+.character-identity {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, 260px) minmax(min-content, 1fr);
+  align-items: center;
+  gap: var(--space-sm);
+}
+.character-identity__profile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.character-title-frame {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 3 / 1;
+  background: url("../../../assets/wardrobe/title_frame.png") center / contain no-repeat;
+  container-type: inline-size;
+}
+.character-title-frame__text {
+  max-width: 80%;
+  color: var(--color-gold-bright);
+  font-size: clamp(.625rem, 5cqi, .875rem);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 1px 2px #000;
+  transform: translateY(5%);
+}
+@container character-identity (max-width: 340px) {
+  .character-identity {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .character-title-frame {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+.profile-appearance-categories { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.profile-appearance-choice { width: 100%; min-width: 0; min-height: 82px; padding: 8px 4px; text-align: center; }
+.profile-appearance-choice .text { line-height: 1.25; overflow-wrap: anywhere; }
+.profile-appearance-choice:focus-visible { outline: 2px solid var(--color-gold-bright); outline-offset: 2px; }
+@media (min-width: 768px) {
+  .responsive-columns__aside > .character-profile { position: sticky; top: 16px; z-index: 2; }
+}
+.equipment-select { padding: 0; border: 0; width: 100%; background: transparent; color: inherit; text-align: left; }
+.equipment-select[aria-pressed=true] .panel { border-color: var(--color-gold); }
+.equipment-slot { display: flex; flex-direction: column; gap: 8px; }
+.skill-loadout-row { border: 1px solid var(--color-line); background: var(--color-surface-muted); padding: 12px; display: flex; align-items: center; gap: 8px; }
+.skill-loadout-row--equipped { border-color: var(--color-gold); }
+.attribute-step { min-width: 44px; min-height: 44px; }
+.attribute-value { margin-left: auto; text-align: right; }
+.skill-tree-scroll { overflow: auto; max-height: 360px; scrollbar-color: var(--color-gold-deep) var(--color-surface-muted); cursor: grab; touch-action: pan-x pan-y; }
+.skill-tree-canvas { position: relative; --tree-cell: 88px; --tree-node: 56px; --tree-pad: 28px; width: calc(2 * var(--tree-pad) + var(--tree-cols) * var(--tree-cell)); height: calc(2 * var(--tree-pad) + var(--tree-rows) * var(--tree-cell)); }
+.skill-tree-edges { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.skill-tree-edges line { stroke: var(--color-line); stroke-width: 3; }
+.skill-tree-edges line.is-open { stroke: var(--color-gold); }
+.skill-node { position: absolute; display: flex; align-items: center; justify-content: center; width: var(--tree-node); height: var(--tree-node); left: calc(var(--tree-pad) + var(--node-x) * var(--tree-cell) + (var(--tree-cell) - var(--tree-node)) / 2); top: calc(var(--tree-pad) + var(--node-y) * var(--tree-cell) + (var(--tree-cell) - var(--tree-node)) / 2); background: var(--color-surface-muted); border: 2px solid var(--color-line); color: var(--color-faint); border-radius: 50%; }
+.skill-node--stat { border-radius: 8px; }
+.skill-node--owned { border-color: var(--color-gold-deep); color: var(--color-gold-bright); }
+.skill-node--available { border-color: var(--color-gold); color: var(--color-gold-bright); }
+.skill-node--maxed { border-color: var(--color-sage); color: var(--color-gold-bright); }
+.skill-node[aria-pressed=true] { border-color: var(--color-gold-bright); background: var(--color-surface); }
+.skill-node:active { transform: scale(var(--press-scale)); }
+.skill-node__rank { position: absolute; bottom: -4px; right: -4px; border-radius: 50%; background: var(--color-gold); color: var(--color-ink); min-width: 20px; height: 20px; font-size: .6875rem; font-weight: 600; }
+.skill-points-orb { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--color-gold); border-radius: 50%; background: var(--color-surface); }
+@media (min-width:768px) { .skill-tree-canvas { --tree-cell: 100px; --tree-node: 60px; --tree-pad: 40px; } .skill-tree-scroll { max-height: 460px; } }
+@media (min-width:1100px) { .skill-tree-canvas { --tree-cell: 112px; --tree-node: 68px; --tree-pad: 52px; } .skill-tree-scroll { max-height: 560px; } }

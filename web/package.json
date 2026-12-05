@@ -1,0 +1,11 @@
+{
+  "name": "lifequest-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs --dir dist",
+    "check": "node scripts/check.mjs"
+  }
+}
