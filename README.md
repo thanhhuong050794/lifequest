@@ -1,198 +1,89 @@
-# LifeQuest
-
-**LifeQuest** is a dark fantasy RPG for real-life effort. Turn daily activities into quests, earn EXP and gold, level up a character, unlock skills on a branching tree, buy equipment, clear a Story campaign, and track achievements — with a **cloud save per account** (Supabase Auth + Postgres).
-
+LifeQuest — Hero Wardrobe
+LifeQuest là game nhập vai (RPG) phong cách dark fantasy dành cho nỗ lực ngoài đời thực: biến việc hằng ngày thành nhiệm vụ, nhận EXP và vàng, lên cấp, mở khóa kỹ năng, phối đồ cho nhân vật, đi chiến dịch cốt truyện và theo dõi thành tựu — lưu đám mây theo từng tài khoản (Firebase Auth + Firestore).
+Toàn bộ ứng dụng viết bằng HTML, CSS và JavaScript thuần (ES modules chạy trực tiếp trên trình duyệt). Không React, không framework, không bundler, không cần npm install để chạy giao diện.
 <table>
   <tr>
-    <td align="center" width="50%"><img src="docs/screenshots/home.png" alt="LifeQuest Home" width="280" /><br/><sub>Home</sub></td>
-    <td align="center" width="50%"><img src="docs/screenshots/quests.png" alt="LifeQuest Quests" width="280" /><br/><sub>Quests</sub></td>
+    <td align="center" width="50%"><img src="docs/screenshots/home.png" alt="Trang chủ" width="280" /><br/><sub>Trang chủ</sub></td>
+    <td align="center" width="50%"><img src="docs/screenshots/quests.png" alt="Nhiệm vụ" width="280" /><br/><sub>Nhiệm vụ</sub></td>
   </tr>
   <tr>
-    <td align="center" width="50%"><img src="docs/screenshots/character.png" alt="LifeQuest Character" width="280" /><br/><sub>Character</sub></td>
-    <td align="center" width="50%"><img src="docs/screenshots/progress.png" alt="LifeQuest Progress" width="280" /><br/><sub>Progress</sub></td>
+    <td align="center" width="50%"><img src="docs/screenshots/character.png" alt="Nhân vật" width="280" /><br/><sub>Nhân vật</sub></td>
+    <td align="center" width="50%"><img src="docs/screenshots/progress.png" alt="Tiến trình" width="280" /><br/><sub>Tiến trình</sub></td>
   </tr>
 </table>
 
-## Features
-
-- **Accounts** — email sign-in / sign-up; one character save per account
-- **Character creation** — Warrior, Mage, Assassin, Ranger
-- **Quests** — Daily, Weekly, Side, Main Story (chapters lock until the previous one is done), and custom quests
-- **Story campaign** — 5 chapters of turn combat (Attack / Skill / Run) with equipped active skills
-- **Skill tree** — One branching tree per class: passive / active / attribute nodes; adventure skills unlock by level; +2 skill points per level; max rank 5; up to 5 actives equipped
-- **Progression** — EXP, gold, levels, attribute points, passive quest bonuses
-- **Equipment shop & inventory** — buy, equip, unequip
-- **Achievements & streaks** — milestones with one-time rewards
-- **Activity overview** — daily/weekly summary and calendar
-- **Localization** — English and Vietnamese
-- **Responsive UI** — mobile tab bar (&lt;768px), tablet/desktop sidebar + two-column layouts
-- **Platforms** — Web, Android (EAS APK), iOS (Expo)
-
-## Tech stack
-
-| Layer | Technology |
-| --- | --- |
-| App | Expo SDK 58, React Native 0.88, React 19 |
-| Language | TypeScript (strict) |
-| Routing | Expo Router (file-based) |
-| State | Zustand |
-| Auth & DB | Supabase Auth + Postgres (RLS per account) |
-| Validation | Zod |
-| i18n | i18next / react-i18next |
-| Motion | Reanimated + Gesture Handler |
-| Android builds | EAS Build (APK preview profile) |
-
-## Project structure
-
-```text
-app/                      Expo Router routes
-  (tabs)/                 Home, Quests, Story, Character, Rewards, Progress
-  campaign/battle.tsx     Campaign battle screen
-  character/skills.tsx    Skill tree screen
-  quest/                  Quest detail / edit / board
-  onboarding.tsx
-  settings.tsx
-src/
-  features/               Screen UI by destination
-    auth/                 Sign-in / sign-up
-    campaign/             Story road + battle
-    character/            Profile, loadout, skill tree, attributes
-    quests/               Log, story board, board, forms
-    home/ progress/ …     Other tabs
-  domain/                 Pure rules & catalogs (no I/O)
-    catalog/              Classes, skills, campaign, items, system quests
-    services/             Level, combat, skills, quests, stats, …
-  data/                   Supabase client + repositories
-    supabase/             createClient, requireUserId
-    repositories/         players, characters, quests, …
-  game/                   Commands + bootstrap (write path)
-    commands/             completeQuest, campaign, skills, …
-    skills/               Adventure unlock sync
-  stores/                 Zustand (hydrated after sign-in)
-  components/             Shared UI, tab bar, sidebar
-  locales/                en / vi
-  layout/                 Breakpoints (mobile / tablet / desktop)
-  theme/                  Tokens, fonts, typography
-docs/                     Product, rules, architecture, Android, screenshots
-supabase/migrations/      Postgres schema, RLS, item seed, auth helper
-scripts/                  check-game-rules.ts
+Tính năng
+Tài khoản — đăng ký / đăng nhập email, mỗi tài khoản một bản lưu nhân vật
+Tạo nhân vật — 4 lớp: Chiến binh, Pháp sư, Sát thủ, Xạ thủ
+Nhiệm vụ — Hằng ngày, Hằng tuần, Phụ, Cốt truyện chính (chương mở khóa tuần tự) và nhiệm vụ tự tạo; bảng nhiệm vụ phụ
+Chiến dịch cốt truyện — 5 chương đánh theo lượt (Tấn công / Kỹ năng / Bỏ chạy), đóng dấu visa khi qua chương
+Cây kỹ năng — mỗi lớp một cây phân nhánh: bị động / chủ động / thuộc tính / phiêu lưu, tối đa 5 kỹ năng chủ động
+Chỉ số & trang bị — EXP, vàng, cấp, điểm thuộc tính, cửa hàng trang bị, kho đồ, mặc / tháo
+Tủ đồ nhân vật (Hero Wardrobe) — 5 nhân vật: Bác sĩ, Hầu gái, Lọ Lem, Phù thủy tím, Mèo đen; đổi tóc, màu da, kính, mũ, quần áo, màu nền, hiệu ứng (tuyết rơi, hoa anh đào, đom đóm, lá thu), thú cưng (mèo, chó, thỏ), áo đội tuyển yêu thích
+Cửa hàng — trang phục, khung avatar, hình nền, đồ đặc biệt; thanh toán bằng Gold / Ruby; bộ sưu tập Giáng sinh
+Chụp ảnh selfie — chụp cùng nhân vật, chèn meme, chia sẻ ảnh
+Thành tựu & chuỗi ngày — mốc thưởng một lần, lịch hoạt động theo tháng
+Đa ngôn ngữ — Tiếng Việt và Tiếng Anh
+Responsive — thanh tab dưới trên điện thoại (<768px), sidebar + 2 cột trên tablet / desktop
+Chạy dự án
+Yêu cầu: Node.js 20+ (chỉ để chạy server tĩnh và test; giao diện không có dependency).
+```powershell
+npm run dev
 ```
 
-Writes go: **Screen → game command → domain service → repository (Supabase) → Zustand**. Screens read stores only.
+Mở http://127.0.0.1:8093/. Ứng dụng kết nối Firebase theo cấu hình ở js/data/firebaseConfig.js.
+Chế độ xem trước offline (không cần Firebase/Internet) — dữ liệu mẫu lưu trong sessionStorage:
+http://127.0.0.1:8093/?fixture=1&features=1&seed=1&profile=demo#/
+Có thể dùng bất kỳ server tĩnh nào khác (Live Server của VS Code, python -m http.server 8093…), miễn là mở qua http:// chứ không mở file trực tiếp (file://), vì ES modules yêu cầu HTTP.
+Lệnh
+Lệnh
+Việc làm
+npm run dev
+Chạy server tĩnh tại cổng 8093
+npm run check
+Chạy toàn bộ test không cần cài gì: luật game, domain, router, i18n, fixture, màn hình
+npm run build
+Kiểm tra mọi import tương đối rồi xuất bản tĩnh ra dist/
+npm run preview
+Phục vụ thư mục dist/
+npm run firebase:install
+Cài công cụ Firebase (emulator, test) trong firebase/
+npm run firebase:emulators
+Mở Auth/Firestore Emulator (cần Java 21)
+npm run firebase:test
+Test lưu trữ với Emulator
+npm run firebase:deploy-rules
+Deploy firebase/firestore.rules lên project vibecoding-c4196 (cần npx firebase login trước)
 
-## Requirements
-
-- **Node.js** 20+ (Demo v1 verified on Node.js 22)
-- **npm** (ships with Node)
-- A Supabase project with the LifeQuest schema applied (see [Own Supabase project](#own-supabase-project) below). The app also ships hardcoded defaults for the shared demo project if you leave `.env` empty.
-- Optional: Expo Go / Android emulator / iOS Simulator for native targets
-- Optional: Expo account + EAS CLI for Android APK cloud builds
-
-## Getting started
-
-```bash
-git clone https://github.com/hieu-sakai02/life-quest-base.git LifeQuest
-cd LifeQuest
-cp .env.example .env
-# For your own backend: set EXPO_PUBLIC_SUPABASE_URL + EXPO_PUBLIC_SUPABASE_ANON_KEY
-# (and finish Own Supabase project steps first)
-npm install
-```
-
-### Own Supabase project
-
-API keys alone are **not** enough. A fresh project needs schema, RLS, the item catalog seed, and email auth that can sign in without SMTP (this demo does not send confirmation mail).
-
-1. Create a project at [supabase.com](https://supabase.com) (any region).
-2. Open **SQL Editor** and run the migration files **in order**:
-   - [`supabase/migrations/20261130104207_lifequest_initial_schema.sql`](supabase/migrations/20261130104207_lifequest_initial_schema.sql) — tables, indexes, RLS, grants, item seed
-   - [`supabase/migrations/20261130104936_auto_confirm_email_on_signup.sql`](supabase/migrations/20261130104936_auto_confirm_email_on_signup.sql) — confirm email on signup (no SMTP)
-3. **Auth (choose one):**
-   - Keep the auto-confirm trigger from step 2, **or**
-   - Dashboard → **Authentication** → **Providers** → **Email** → turn **Confirm email** off (and you can skip the second migration).
-4. Copy keys from **Project Settings → API**:
-   - Project URL → `EXPO_PUBLIC_SUPABASE_URL`
-   - `anon` / publishable key → `EXPO_PUBLIC_SUPABASE_ANON_KEY`
-5. Put them in `.env` (never commit the real `.env`; never put the `service_role` key in the app).
-6. `npm install` then start the app (web section below). Sign up with any email/password; onboarding should create the player save on your project.
-
-What you get after the SQL:
-
-| Piece | Purpose |
-| --- | --- |
-| Tables | `players`, `characters`, quests / occurrences / completions, `items`, inventory / equipment, skills, achievements, campaign, `settings` |
-| RLS | Each signed-in user only reads/writes rows where `player_id` / `id` = `auth.uid()`; `items` is read-only for all authenticated users |
-| Seed | 12 shop items (ids match `src/domain/catalog/items.ts`) |
-
-Optional CLI path (same SQL): install [Supabase CLI](https://supabase.com/docs/guides/cli), `supabase link --project-ref <ref>`, then `supabase db push`.
-
-### Run on web (recommended for quick demo)
-
-```bash
-npx expo start --web --port 8090
-```
-
-Open [http://localhost:8090](http://localhost:8090). Resize the window to check mobile vs desktop layout (sidebar from 768px).
-
-Or:
-
-```bash
-npm run web
-npm start
-```
-
-### Run on Android / iOS (dev)
-
-```bash
-npm run android
-npm run ios
-```
-
-First launch asks you to **sign in or create an account**. A new account goes through onboarding; an existing cloud save opens on Home.
-
-## Scripts
-
-| Command | Description |
-| --- | --- |
-| `npm start` | Expo dev server |
-| `npm run web` | Start web target |
-| `npm run android` | Start Android |
-| `npm run ios` | Start iOS |
-| `npm run typecheck` | TypeScript (`tsc --noEmit`) |
-| `npx tsx scripts/check-game-rules.ts` | Domain / game-rule checks |
-| `npm run build:android:apk` | EAS cloud APK (`preview` profile) |
-| `npm run build:android:status` | List recent EAS Android builds |
-
-## Android APK
-
-Package id: `com.lifequest.app`
-
-```bash
-npx eas-cli login
-npx eas-cli build:configure   # first time only
-npm run build:android:apk
-```
-
-Full steps: [docs/ANDROID_BUILD.md](docs/ANDROID_BUILD.md).
-
-## Project docs
-
-- [Product scope](docs/PRODUCT_SPEC.md)
-- [Game rules](docs/GAME_RULES.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Android build](docs/ANDROID_BUILD.md)
-- [Supabase migrations](supabase/migrations/)
-- [Agent / contributor guide](Agent.md)
-
-## Save data
-
-- Sign in / sign up with email (Supabase Auth)
-- Game rows live in Postgres with RLS (`auth.uid()` = `player_id`)
-- One character save per account; old local SQLite saves are **not** migrated
-- Env: `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY` (see `.env.example` and [Own Supabase project](#own-supabase-project))
-- Sign out from Settings; the next launch returns to the auth screen
-- Shared demo dashboard (optional): [LifeQuest on Supabase](https://supabase.com/dashboard/project/gnzpslrjtdqrktpdcwec)
-
-## License
-
-Private Demo v1 (`"private": true` in `package.json`). Adjust this section if you publish the repo.
+Chi tiết Emulator và Security Rules: firebase/README.md.
+Cấu trúc thư mục
+LifeQuest-HeroWardrobe/
+├── index.html              Điểm vào duy nhất của ứng dụng
+├── assets/                 Ảnh, font, icon (backgrounds, fonts, icons, meme, pets, shop, teams, wardrobe)
+├── css/                    CSS dùng chung: tokens, base, components, layout, hiệu ứng, Giáng sinh, selfie
+├── js/
+│   ├── app/                Khởi động, router (hash), shell/sidebar, thông báo, fixture offline
+│   ├── character/          Tủ đồ: 5 nhân vật, trang phục, thú cưng, đội tuyển, hiệu ứng, chân dung SVG
+│   ├── data/               Kết nối Firebase + repository lưu game
+│   ├── domain/             Luật game thuần (catalog, services, schemas) — không đụng DOM/Firebase
+│   ├── features/           Màn hình theo tính năng: auth, onboarding, home, quests, campaign,
+│   │                       character, rewards, shop, progress, selfie, settings (+ CSS riêng)
+│   ├── game/               Runtime: các command ghi bản lưu, bootstrap
+│   ├── i18n/               Bản dịch vi / en
+│   ├── state/              Store trạng thái (subscribe / getState)
+│   └── ui/                 Component DOM dùng chung (Button, Panel, ProgressBar…)
+├── firebase/               firestore.rules, cấu hình emulator, test tích hợp Firebase
+├── scripts/                serve.mjs, build.mjs, check.mjs
+├── tests/                  Test chạy bằng Node (node:test)
+└── docs/                   Đặc tả sản phẩm, luật game, kiến trúc, quy tắc phối đồ
+Tài liệu kỹ thuật: Kiến trúc · Domain · Game runtime · Luật game · Đặc tả sản phẩm · Quy tắc phối đồ
+Firebase & bảo mật dữ liệu
+Project: vibecoding-c4196 — cấu hình ở js/data/firebaseConfig.js (API key web là thông tin công khai, bảo mật nằm ở Rules).
+Đăng nhập: Firebase Authentication — Email/Password.
+Dữ liệu: Cloud Firestore, mỗi tài khoản một nhánh users/{uid}/….
+Rules (firebase/firestore.rules): chặn mặc định; chỉ chủ tài khoản đọc/ghi dữ liệu của mình; mọi lần ghi phải tăng revision đúng 1 trong cùng một transaction (chống ghi đè giữa nhiều tab); kiểm tra tên trường, kiểu dữ liệu, id tài liệu và playerId; biên nhận operations / settlements chỉ ghi một lần; không cho xóa bản lưu gốc.
+Triển khai
+Đây là trang tĩnh: chỉ cần upload dist/ (sau npm run build) hoặc chính thư mục gốc lên bất kỳ hosting tĩnh nào (Vercel, Netlify, Firebase Hosting, GitHub Pages). vercel.json đã cấu hình sẵn cho Vercel. Ứng dụng dùng hash router (#/quests) nên không cần rewrite.
+Trước khi dùng tài khoản thật: bật Email/Password trong Firebase Authentication, tạo Firestore và deploy firebase/firestore.rules.
+License
+MIT
