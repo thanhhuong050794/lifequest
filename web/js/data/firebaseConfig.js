@@ -1,8 +1,8 @@
 export const firebaseConfig = {
-  apiKey: "AIzaSyCsVPx-uzhWYpBsixEOCyUPANPxwrIHpRg",
-  authDomain: "hackathon3-54ee3.firebaseapp.com",
-  projectId: "hackathon3-54ee3",
-  storageBucket: "hackathon3-54ee3.firebasestorage.app",
-  messagingSenderId: "475013601422",
-  appId: "1:475013601422:web:e53671a97da4d7dfe551df"
+  apiKey: "AIzaSyBKrAWErrdv_Pk3vs7kfjhq4jWt-BPyRWM",
+  authDomain: "hackathon4-638a0.firebaseapp.com",
+  projectId: "hackathon4-638a0",
+  storageBucket: "hackathon4-638a0.firebasestorage.app",
+  messagingSenderId: "928085920542",
+  appId: "1:928085920542:web:50fb90a65d00ecb3acd70f"
 };
