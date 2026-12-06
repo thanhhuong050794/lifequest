@@ -4,7 +4,7 @@ import { findOutfit } from '../../../character/outfitCatalog.js';
 export const SHOP_SIMULATION_ENABLED = true;
 
 export const rubyPacks = Object.freeze({ ruby19: { price: 19000, ruby: 19 },
-  ruby69: { price: 69000, ruby: 69 }, ruby149: { price: 149000, ruby: 149 } });
+  ruby69: { price: 69000, ruby: 80 }, ruby149: { price: 149000, ruby: 200 } });
 
 export const shopPlans = Object.freeze({
   plusMonth: { price: 49000, months: 1, ruby: 25, basic: 5, standout: 3, limited: 0 },

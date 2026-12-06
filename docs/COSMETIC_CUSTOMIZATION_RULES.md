@@ -26,7 +26,7 @@ Các mốc dưới đây lấy từ [`biz.md`](../biz.md), không lấy theo gi�
 
 - Giá quần áo đã chốt riêng cho bộ sưu tập nhân vật: **Cơ bản: 600 Gold/bộ; Nổi bật: 2.000 Gold/bộ; Bản giới hạn: 5.000 Gold/bộ**. Cả ba nhóm quần áo đều mua bằng Gold; đây là mức cụ thể do chủ dự án chốt trong phạm vi khung giá của `biz.md`.
 - Các bộ quần áo cũng có giá Ruby song song: **Cơ bản: 5 Ruby/bộ; Nổi bật: 40 Ruby/bộ; Bản giới hạn: 80 Ruby/bộ**. Đây là hai bảng giá độc lập, không phải tỷ lệ quy đổi.
-- Định hướng trong `biz.md`: 1.000 đồng mua 1 Ruby; các gói dự kiến là 19.000 đồng/19 Ruby, 69.000 đồng/69 Ruby và 149.000 đồng/149 Ruby.
+- Gói nạp Ruby mô phỏng hiện tại gồm 19.000 đồng/19 Ruby, 69.000 đồng/80 Ruby và 149.000 đồng/200 Ruby.
 - Chỉ cho chọn các gói nạp định sẵn 19.000đ, 69.000đ hoặc 149.000đ; không có ô nhập số tiền tùy ý hay chức năng nạp một giá trị tự chọn.
 - Ruby là soft currency trả phí trong mô hình, dùng cho mỹ phẩm premium khác theo khung 5–80 Ruby. Gold và Ruby là hai đồng tiền riêng biệt, không quy đổi qua lại và không có tỷ giá quy đổi.
 - Giá cụ thể của các mỹ phẩm premium khác chưa được ấn định trong tài liệu này. Chọn giá trong khung theo độ hiếm, mức độ hoàn thiện và gói bán.
@@ -127,7 +127,7 @@ Mỗi nhân vật có một nguyên tố cố định. Huy hiệu nguyên tố l
 - Mua không đồng nghĩa với trang bị. Người chơi chọn món ở trang Nhân vật để áp dụng; trạng thái trang bị cũng được lưu theo tài khoản.
 - Tách danh mục trang phục khỏi các mỹ phẩm khác như khung, danh hiệu và giao diện để người chơi hiểu món hàng thay đổi phần nào.
 - Ruby dùng trong bản demo có thể mô phỏng bằng flag theo phạm vi đề bài; không tích hợp thanh toán thật ở bước này. Cách cấp Ruby demo phải được ghi rõ để người thử nghiệm phân biệt với nạp tiền thật.
-- Cửa hàng có nút **Nạp Ruby**. Nút mở khu vực chọn gói, hiển thị số Ruby nhận được và giá tiền rõ ràng. Dùng các gói định hướng trong `biz.md`: 19.000 đồng/19 Ruby, 69.000 đồng/69 Ruby và 149.000 đồng/149 Ruby.
+- Cửa hàng có nút **Nạp Ruby**. Nút mở khu vực chọn gói, hiển thị số Ruby nhận được và giá tiền rõ ràng. Khi xác nhận mua mô phỏng, tài khoản nhận số Ruby hiển thị trên gói.
 - Dùng ảnh `Ruby.png` có sẵn trong dự án làm biểu tượng cho Ruby; biểu tượng và số dư Ruby cần xuất hiện nhất quán ở ví trong Cửa hàng, giá mua bằng Ruby và giao diện chọn gói nạp.
 - Giao diện nạp nằm ngay trong Cửa hàng, có thể mở/đóng thành hộp thoại hoặc khu vực riêng. Trước khi xác nhận gói, hiển thị rõ số Ruby nhận được, số tiền tương ứng và nhãn mô phỏng.
 - Trong demo, chọn gói chỉ mô phỏng nạp Ruby bằng flag: cộng số Ruby của gói vào ví demo để người chơi có thể thử mua mỹ phẩm premium. Hiển thị nhãn “Mô phỏng” rõ ràng; không yêu cầu nhập thông tin thanh toán và không tuyên bố đã thu tiền thật.
